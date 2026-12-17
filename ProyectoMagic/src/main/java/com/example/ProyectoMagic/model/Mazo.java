@@ -6,9 +6,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
+@Table(name = "mazos")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,7 +18,7 @@ public class Mazo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @ManyToOne(optional = true)
     @JoinColumn(name = "identidadColor_id")
@@ -25,6 +27,9 @@ public class Mazo {
     @ManyToOne(optional = false)
     @JoinColumn(name = "formato_id")
     private Formato formato;
+
+    @OneToMany(mappedBy = "mazo")
+    private List<MazoTorneoUsuario> inscripciones;
 
     @ManyToMany
     @JoinTable(

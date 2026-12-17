@@ -6,8 +6,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.sql.Date;
+import java.util.List;
 
 @Entity
+@Table(name = "torneos")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -15,7 +17,7 @@ public class Torneo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column
     private float precio;
@@ -36,4 +38,7 @@ public class Torneo {
     @ManyToOne(optional = false)
     @JoinColumn(name = "formato_id")
     private Formato formato;
+
+    @OneToMany(mappedBy = "torneo")
+    private List<MazoTorneoUsuario> inscripciones;
 }

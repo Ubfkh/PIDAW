@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
+@Table(name = "formatos")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,7 +18,7 @@ public class Formato {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column
     private String reglas;
